@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faster business websites: fixing images and fonts first | AIZIUM Systems</title>
+<meta name="description" content="When a business website feels slow, the cause is often simpler than people expect. On many small business sites, images and fonts make up a large part of…">
+<link rel="canonical" href="https://aizium-systems.github.io/website-speed-images-fonts.html">
+<style>
+body{margin:0;background:#12100C;color:#EDE6D6;font:17px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:48px 20px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 12px}
+h2{font-size:1.25rem;margin:36px 0 8px;color:#D7FF3C}
+a{color:#D7FF3C}
+p,li{color:#EDE6D6}
+.muted{color:#B7AB8C}
+ul{padding-left:20px}
+</style>
+</head>
+<body>
+<main>
+<p class="muted"><a href="https://aizium-systems.github.io/">&larr; All guides</a></p>
+<h1>Faster business websites: fixing images and fonts first</h1>
+<p>When a business website feels slow, the cause is often simpler than people expect. On many small business sites, images and fonts make up a large part of what the browser has to download. They are also among the easiest things to fix without rebuilding the site. Start here before you look at hosting plans or plugins.</p>
+<h2>Measure before you change anything</h2>
+<p>Open PageSpeed Insights (pagespeed.web.dev), enter your page address and check the mobile results. Note two things: the Largest Contentful Paint (LCP), which is how long the main content takes to appear, and the list of suggestions under "Diagnostics".</p>
+<p>If your site has enough visitors, you will also see field data from real users. Lab data is a single test and can vary from run to run, so test a few times and look at the trend. Save a screenshot so you can compare after your changes.</p>
+<h2>Fix 1: resize images to the size they are shown</h2>
+<p>The most common problem is a photo straight from a camera or phone, often several thousand pixels wide, displayed in a box a few hundred pixels wide. The browser downloads the full file anyway.</p>
+<p>Resize each image to roughly the largest size it will be shown, allowing for high-density screens. A hero image on a phone does not need the same file as one on a large desktop monitor. If your site builder or CMS supports responsive images (the srcset attribute), let it serve smaller versions to smaller screens.</p>
+<h2>Fix 2: use modern image formats</h2>
+<p>WebP and AVIF usually give much smaller files than JPEG or PNG at similar visual quality. Most current browsers support both. Many CMS platforms and image plugins can convert images automatically. If you convert by hand, compare the result on screen before replacing the original, especially for product photos where detail matters.</p>
+<p>Use SVG for logos and simple icons. They stay sharp at any size and are usually tiny.</p>
+<h2>Fix 3: load images at the right time</h2>
+<p>Images further down the page can wait. Adding loading="lazy" to them tells the browser not to fetch them until the visitor scrolls near them.</p>
+<p>Do not lazy-load the main image at the top of the page. That image is often what LCP measures, and delaying it makes the score worse. For that one image, you can add fetchpriority="high" so the browser fetches it early.</p>
+<p>Always set width and height on images, or reserve space with CSS. Without this, the page jumps as images load, which hurts the layout shift score and annoys visitors.</p>
+<h2>Fix 4: cut down your fonts</h2>
+<p>Each font weight and style is usually a separate file. A site using one font family in regular, medium, semibold, bold and italic may be loading five or more files before the text looks right.</p>
+<ul>
+<li><strong>Use fewer weights.</strong> Two or three are enough for most business sites.</li>
+<li><strong>Use WOFF2.</strong> It is the most compressed web font format and is widely supported.</li>
+<li><strong>Self-host if you can.</strong> Serving fonts from your own domain avoids an extra connection to another server.</li>
+<li><strong>Set font-display.</strong> Using swap shows text in a fallback font straight away instead of leaving blank space while the custom font loads. Using optional goes further and skips the custom font on slow connections.</li>
+<li><strong>Preload only the main font.</strong> Preloading tells the browser to fetch a file early. Use it for the one font used in your headline or body text, not for every file.</li>
+</ul>
+<p>System fonts, which are already installed on the device, need no download at all. For some sites they are a perfectly good choice.</p>
+<h2>Check again and keep a record</h2>
+<p>Run PageSpeed Insights again on the same page and compare with your first screenshot. Then check the page on a real phone to make sure images still look sharp and nothing has broken.</p>
+<h2>Using AI for the repetitive parts</h2>
+<p>Converting and renaming hundreds of images, or writing alt text for each one, is the kind of task AI tools and scripts handle well. Alt text in particular needs checking, because AI can describe an image wrongly. At AIZIUM Systems (<a href="https://aiziumsystems.com/">aiziumsystems.com</a>) the rule is simple: AI does the repetitive work at speed; people set the strategy and check every result.</p>
+<h2>Limits</h2>
+<p>Fixing images and fonts often helps a lot, but it will not solve every speed problem. Heavy scripts, chat widgets, tracking tags, slow hosting and page builders can all hold a site back. Speed scores also vary between tests and devices. A faster site is better for visitors, but speed alone does not guarantee higher rankings or more sales.</p>
+<h2>Further reading</h2>
+<ul>
+<li><a href="https://aiziumsystems.com/services/websites-landing-pages/">Websites and landing pages by AIZIUM Systems</a></li>
+<li><a href="https://aiziumsystems.com/blog/technical-seo-checklist/">Technical SEO checklist</a></li>
+</ul>
+<h2>Contact</h2>
+<p>Pakistan, the UAE and worldwide, served remotely. <a href="https://wa.me/923097304296">WhatsApp +92 309 7304296</a> · hello@aiziumsystems.com · <a href="https://aiziumsystems.com/about/">About AIZIUM</a></p>
+<p class="muted">We never promise guaranteed rankings or AI mentions.</p>
+</main>
+</body>
+</html>
