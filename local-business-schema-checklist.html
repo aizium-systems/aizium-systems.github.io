@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local Business Schema Checklist: LocalBusiness JSON-LD for Small Sites | AIZIUM Systems</title>
+<meta name="description" content="A step-by-step checklist for adding LocalBusiness or ProfessionalService JSON-LD to a small business website, with a sample and common mistakes to avoid.">
+<link rel="canonical" href="https://aizium-systems.github.io/local-business-schema-checklist.html">
+<style>
+body{margin:0;background:#12100C;color:#EDE6D6;font:17px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:48px 20px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 12px}
+h2{font-size:1.25rem;margin:36px 0 8px;color:#D7FF3C}
+a{color:#D7FF3C}
+p,li{color:#EDE6D6}
+.muted{color:#B7AB8C}
+ul{padding-left:20px}
+code,pre{background:#1C1912;color:#EDE6D6;font-size:.85rem}
+pre{padding:14px;overflow:auto}
+</style>
+</head>
+<body>
+<main>
+<p class="muted"><a href="https://aizium-systems.github.io/">&larr; All guides</a></p>
+<h1>Local business schema checklist: LocalBusiness and ProfessionalService JSON-LD for small sites</h1>
+<p>Schema markup is a block of structured data that tells search engines, in a fixed vocabulary, who your business is, where it operates and how to contact it. For a small local business it is one of the cheaper technical jobs on the list. It will not guarantee rankings or rich results, and nobody can promise that an AI tool will mention you, but it removes guesswork about the basic facts of your business. This checklist walks through what to include and what to avoid.</p>
+
+<h2>1. Choose the right type</h2>
+<ul>
+<li>Use <strong>LocalBusiness</strong> or a more specific subtype from schema.org, such as Dentist, Restaurant, HairSalon or AutoRepair, when one fits.</li>
+<li>Use <strong>ProfessionalService</strong> for agencies, consultants, accountants and similar service firms that work with clients, often remotely.</li>
+<li>Pick one main type for the page. Do not stack five types on one business because it "might help".</li>
+</ul>
+
+<h2>2. Put the core facts in</h2>
+<ul>
+<li><code>name</code>: the exact business name you use everywhere else.</li>
+<li><code>url</code> and <code>logo</code>: the homepage and a real logo file.</li>
+<li><code>telephone</code> and <code>email</code>: contact details a customer can really use.</li>
+<li><code>address</code>: a PostalAddress with street, city, region and country. If you serve customers remotely and have no public address, leave the street out rather than inventing one, and use <code>areaServed</code> instead.</li>
+<li><code>openingHoursSpecification</code>: days and times, matching your Google Business Profile.</li>
+<li><code>areaServed</code>: the cities or countries you actually serve.</li>
+<li><code>sameAs</code>: links to your real profiles, such as Google Business Profile, LinkedIn, Facebook and Instagram.</li>
+</ul>
+
+<h2>3. A small sample</h2>
+<pre>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Example Agency",
+  "url": "https://www.example.com/",
+  "telephone": "+92-300-0000000",
+  "areaServed": "Pakistan",
+  "sameAs": ["https://www.linkedin.com/company/example"]
+}
+&lt;/script&gt;</pre>
+<p>This is an example with placeholder values. Replace every field with your own facts.</p>
+
+<h2>4. Keep it honest and consistent</h2>
+<ul>
+<li>Every value in the markup must be visible or true on the page and on your other listings. Name, address and phone should match across your site, Google Business Profile and social pages. Our guide to <a href="https://aiziumsystems.com/blog/nap-consistency/">NAP consistency</a> explains why.</li>
+<li>Only mark up reviews and ratings that are real, collected from real customers, and shown on the page. Google can ignore or penalise self-serving or fake review markup.</li>
+<li>Do not add services, awards, prices or years of experience that you cannot back up.</li>
+</ul>
+
+<h2>5. Place it correctly</h2>
+<ul>
+<li>Add the main business markup to the homepage or the contact page, not to every page.</li>
+<li>Use JSON-LD in the head or body. It is the format Google recommends and it is easier to maintain than inline attributes.</li>
+<li>If you have several branches, give each branch its own page with its own markup.</li>
+<li>On a CMS such as WordPress, check that a plugin and your theme are not both printing schema, which creates duplicates and conflicts.</li>
+</ul>
+
+<h2>6. Test before and after publishing</h2>
+<ol>
+<li>Paste the code into the Schema Markup Validator at validator.schema.org to catch syntax errors.</li>
+<li>Run the live page through Google's Rich Results Test to see which features it recognises.</li>
+<li>Check the Enhancements reports in Search Console after a few days for errors or warnings.</li>
+<li>Re-test whenever you change phone numbers, hours or addresses.</li>
+</ol>
+
+<h2>Common mistakes</h2>
+<ul>
+<li>Copying another company's markup and forgetting to change the details.</li>
+<li>Leaving placeholder values such as "Example Street" live on the site.</li>
+<li>Marking up information that is not on the page.</li>
+<li>Broken JSON, such as a missing comma or curly quotes pasted from a document.</li>
+<li>Treating schema as a ranking trick. It is a clarity tool, not a shortcut.</li>
+</ul>
+
+<h2>How AI can help, and where people must check</h2>
+<p>AI tools are good at the repetitive part: drafting the JSON-LD from your business facts, converting opening hours into the right format and spotting syntax errors across many pages. A person still has to confirm that every fact is correct, that the markup matches the page and that the validators pass. That split is how we work: AI does the repetitive work at speed; our team sets the strategy and checks every result.</p>
+
+<h2>Where this fits in the bigger picture</h2>
+<p>Schema is one layer. Clear page content, a complete Google profile and consistent listings matter just as much. If you want help with the wider picture, see our <a href="https://aiziumsystems.com/services/seo-aeo-geo/">SEO, AEO and GEO service</a>, our <a href="https://aiziumsystems.com/services/google-business-profile/">Google Business Profile management</a>, or read the <a href="https://aiziumsystems.com/blog/technical-seo-checklist/">technical SEO checklist</a>.</p>
+
+<h2>About AIZIUM Systems</h2>
+<p><a href="https://aiziumsystems.com/">AIZIUM Systems</a> is an AI-first growth agency that has been growing businesses since 2016. AI does the repetitive work at speed; our team sets the strategy and checks every result.</p>
+
+<h2>Contact</h2>
+<p>Pakistan, the UAE and worldwide, served remotely. <a href="https://wa.me/923097304296">WhatsApp +92 309 7304296</a> &middot; hello@aiziumsystems.com &middot; <a href="https://aiziumsystems.com/about/">About AIZIUM</a></p>
+<p class="muted">We never promise guaranteed rankings or AI mentions.</p>
+</main>
+</body>
+</html>
